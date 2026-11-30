@@ -1,0 +1,16 @@
+# Tests from https://github.com/ubuntu/app-center
+#
+# The selected cases run on Linux only. Other hosts exit successfully before
+# any work, so their shards neither fail nor pretend to have run tests.
+
+contact=desktop-crew@lists.canonical.com
+
+fetch=git clone https://github.com/ubuntu/app-center.git tests
+fetch=git -C tests checkout b343e7338e1850a729ce8605e5a846125191c60f
+
+setup=dart run scripts/customer_testing.dart prepare
+
+update=packages/app_center_ratings_client
+update=packages/app_center
+
+test.linux=dart run scripts/customer_testing.dart test
