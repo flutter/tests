@@ -55,6 +55,11 @@ Tests must fulfill the following criteria to be added:
   package by casting it to dynamic is similarly sketchy and would not
   be supported behaviour.
 
+* The tests must not import `package:flutter/src/` directly or depend
+  on `@internal` APIs. Declarations in `lib/src/` annotated with
+  `@internal` are outside the public API contract and may be modified
+  or removed without notice.
+
 * The tests must pass even if there are analysis 'info' level issues
   in the code. Generally, this means that if the test performs static
   analysis, it does so ignoring info level items (i.e., `flutter
@@ -125,6 +130,12 @@ these tests to fail, you have the following options:
       relies on assumptions that violate clearly documented API
       contracts), and the people listed as contacts are not willing to
       fix the test or accept fixes for the test.
+
+    - the test imports `package:flutter/src/` or depends on `@internal`
+      APIs. Breakages caused by `package:flutter/src/` imports or
+      `@internal` usage are not breaking changes, and contributors may
+      disable or update offending tests when modifying `@internal`
+      declarations.
 
     - we have gone through the breaking change process cited above,
       but are unable to update the test accordingly (e.g. the people
