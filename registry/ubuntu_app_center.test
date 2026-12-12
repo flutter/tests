@@ -10,7 +10,7 @@ contact=desktop-crew@lists.canonical.com
 fetch=git clone https://github.com/ubuntu/app-center.git tests
 fetch=git -C tests checkout b343e7338e1850a729ce8605e5a846125191c60f
 
-setup=dart run scripts/customer_testing.dart prepare
+setup=dart scripts/customer_testing.dart prepare
 
 update=.
 
