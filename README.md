@@ -55,6 +55,12 @@ Tests must fulfill the following criteria to be added:
   package by casting it to dynamic is similarly sketchy and would not
   be supported behaviour.
 
+* The tests must not import `package:flutter/src/` or depend on
+  `@internal` APIs. Breakages caused by `package:flutter/src/` imports
+  or `@internal` usage are not breaking changes, and contributors may
+  disable or update offending tests when modifying `@internal`
+  declarations.
+
 * The tests must pass even if there are analysis 'info' level issues
   in the code. Generally, this means that if the test performs static
   analysis, it does so ignoring info level items (i.e., `flutter
@@ -114,12 +120,16 @@ these tests to fail, you have the following options:
    [deprecation policy](https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#deprecations)
    for more details.
 
-3. Remove the test in question. This is by far the least ideal
-   solution. To go down this path, we must first establish that one of
-   the following is true:
+3. Disable or remove the test in question. This is by far the least
+   ideal solution. To go down this path, we must first establish that
+   one of the following is true:
 
     - the people listed as contacts for the test are not responsive and a plan
       to fix the failure has not been agreed upon within 72 hours.
+
+    - the failure is caused by the test importing `package:flutter/src/`
+      or depending on `@internal` APIs (such breakages are not breaking
+      changes).
 
     - the test is poorly written (e.g. it contains a race condition or
       relies on assumptions that violate clearly documented API
